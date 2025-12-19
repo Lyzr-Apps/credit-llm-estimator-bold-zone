@@ -1,0 +1,28 @@
+{
+  "agent_name": "Requirements Analyzer Agent",
+  "agent_id": "694519818c35493b7de6e7c9",
+  "test_message": "I need a customer support chatbot with 2 knowledge bases for FAQ and product docs, integrates with Slack and email, expecting 500 queries per day",
+  "expected_purpose": "parser",
+  "timestamp": "2025-12-19T09:23:43.141336",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "numAgents": 1,
+    "requiresKB": true,
+    "numKBs": 2,
+    "tools": [
+      "slack",
+      "email"
+    ],
+    "expectedQueriesPerDay": 500,
+    "conversationPatterns": "Primarily user-to-bot conversations for handling support queries, FAQs, and product documentation inquiries.",
+    "requiresRAI": false,
+    "complexity": "medium",
+    "summary": "A customer support chatbot with two knowledge bases (FAQ and product docs), Slack and email integrations, and support for high daily query volume."
+  },
+  "raw_response": "{\n  \"numAgents\": 1,\n  \"requiresKB\": true,\n  \"numKBs\": 2,\n  \"tools\": [\"slack\", \"email\"],\n  \"expectedQueriesPerDay\": 500,\n  \"conversationPatterns\": \"Primarily user-to-bot conversations for handling support queries, FAQs, and product documentation inquiries.\",\n  \"requiresRAI\": false,\n  \"complexity\": \"medium\",\n  \"summary\": \"A customer support chatbot with two knowledge bases (FAQ and product docs), Slack and email integrations, and support for high daily query volume.\"\n}"
+}

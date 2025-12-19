@@ -1,0 +1,61 @@
+{
+  "agent_name": "Cost Calculator Agent",
+  "agent_id": "69451982d9c1eef9bdbd387c",
+  "test_message": "Calculate costs for architecture with 1 agent, 2 knowledge bases, 2 tools (Slack and email), 2000 input tokens and 1500 output tokens per query, 500 queries per day",
+  "expected_purpose": "calculator",
+  "timestamp": "2025-12-19T09:23:49.088409",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "breakdown": [
+      {
+        "component": "Agent",
+        "quantity": 1,
+        "unitPrice": 5,
+        "subtotal": 5
+      },
+      {
+        "component": "Knowledge Base (Setup)",
+        "quantity": 2,
+        "unitPrice": 2,
+        "subtotal": 4
+      },
+      {
+        "component": "Knowledge Base Storage",
+        "quantity": 2,
+        "unitPrice": 0.5,
+        "subtotal": 1
+      },
+      {
+        "component": "Tool Integration",
+        "quantity": 2,
+        "unitPrice": 1,
+        "subtotal": 2
+      },
+      {
+        "component": "RAI Monitoring",
+        "quantity": 1,
+        "unitPrice": 50,
+        "subtotal": 50
+      }
+    ],
+    "tokenEstimate": {
+      "inputTokensPerDay": 1000000,
+      "outputTokensPerDay": 750000,
+      "costPerToken": 1.5e-05,
+      "tokenCostPerDay": 32.5
+    },
+    "operationalCost": {
+      "creationCost": 12,
+      "monthlyOperational": 975,
+      "dailyOperational": 32.5
+    },
+    "totalMonthlyEstimate": 987,
+    "totalDailyEstimate": 32.5
+  },
+  "raw_response": "{\n  \"breakdown\": [\n    {\n      \"component\": \"Agent\",\n      \"quantity\": 1,\n      \"unitPrice\": 5,\n      \"subtotal\": 5\n    },\n    {\n      \"component\": \"Knowledge Base (Setup)\",\n      \"quantity\": 2,\n      \"unitPrice\": 2,\n      \"subtotal\": 4\n    },\n    {\n      \"component\": \"Knowledge Base Storage\",\n      \"quantity\": 2,\n      \"unitPrice\": 0.50,\n      \"subtotal\": 1\n    },\n    {\n      \"component\": \"Tool Integration\",\n      \"quantity\": 2,\n      \"unitPrice\": 1,\n      \"subtotal\": 2\n    },\n    {\n      \"component\": \"RAI Monitoring\",\n      \"quantity\": 1,\n      \"unitPrice\": 50,\n      \"subtotal\": 50\n    }\n  ],\n  \"tokenEstimate\": {\n    \"inputTokensPerDay\": 1000000,\n    \"outputTokensPerDay\": 750000,\n    \"costPerToken\": 0.000015,\n    \"tokenCostPerDay\": 32.5\n  },\n  \"operationalCost\": {\n    \"creationCost\": 12,\n    \"monthlyOperational\": 975,\n    \"dailyOperational\": 32.5\n  },\n  \"totalMonthlyEstimate\": 987,\n  \"totalDailyEstimate\": 32.5\n}"
+}

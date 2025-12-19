@@ -1,0 +1,118 @@
+{
+  "agent_name": "Architecture Planner Manager",
+  "agent_id": "6945198fd9c1eef9bdbd387d",
+  "test_message": "Build a customer support chatbot with 2 knowledge bases, Slack integration, 500 daily queries",
+  "expected_purpose": "manager",
+  "timestamp": "2025-12-19T09:24:23.760347",
+  "is_valid_json": true,
+  "validation_errors": [
+    "Missing 'status' field",
+    "Missing 'result' field",
+    "Missing 'metadata' field (optional but recommended)"
+  ],
+  "actual_response": {
+    "userInput": "Build a customer support chatbot with 2 knowledge bases, Slack integration, 500 daily queries",
+    "requirements": {
+      "numAgents": 1,
+      "numKBs": 2,
+      "tools": [
+        "slack"
+      ],
+      "queriesPerDay": 500,
+      "complexity": "medium",
+      "summary": "A customer support chatbot with Slack integration, leveraging two knowledge bases, designed to handle approximately 500 daily queries. The setup involves a single agent managing support conversations and referencing knowledge bases."
+    },
+    "architecture": {
+      "pattern": "single agent",
+      "agentCount": 1,
+      "agentsDetails": [
+        {
+          "name": "CustomerSupportAgent",
+          "type": "chatbot",
+          "purpose": "Handle customer support queries, retrieve relevant knowledge base information, and interact with users on Slack.",
+          "tools": [
+            "Slack",
+            "KnowledgeBaseSearch"
+          ],
+          "model": "gpt-4.1"
+        }
+      ],
+      "kbDetails": [
+        {
+          "name": "ProductFAQs",
+          "purpose": "Contains answers to frequently asked questions about products, features, and troubleshooting.",
+          "estimatedDocuments": 300
+        },
+        {
+          "name": "SupportPolicies",
+          "purpose": "Contains support workflows, escalation policies, and service guidelines.",
+          "estimatedDocuments": 150
+        }
+      ],
+      "rationale": "The setup leverages Slack integration and two knowledge bases with a single agent for simplicity and efficiency. Sessions and responsible AI management are enabled for safe, context-aware conversations."
+    },
+    "costEstimate": {
+      "breakdown": [
+        {
+          "component": "Agent",
+          "quantity": 1,
+          "unitPrice": 5.0,
+          "subtotal": 5.0
+        },
+        {
+          "component": "Tool Integration (Slack)",
+          "quantity": 1,
+          "unitPrice": 1.0,
+          "subtotal": 1.0
+        },
+        {
+          "component": "Knowledge Base Setup",
+          "quantity": 2,
+          "unitPrice": 2.0,
+          "subtotal": 4.0
+        },
+        {
+          "component": "Knowledge Base Storage",
+          "quantity": 45,
+          "unitPrice": 0.5,
+          "subtotal": 22.5
+        },
+        {
+          "component": "Sessions",
+          "quantity": 0.5,
+          "unitPrice": 0.1,
+          "subtotal": 0.05
+        },
+        {
+          "component": "RAI Monitoring",
+          "quantity": 1,
+          "unitPrice": 50.0,
+          "subtotal": 50.0
+        }
+      ],
+      "tokenEstimate": {
+        "inputTokensPerDay": 600000,
+        "outputTokensPerDay": 300000,
+        "tokenCostPerDay": 13.5
+      },
+      "totalMonthlyEstimate": 468.0,
+      "totalDailyEstimate": 15.08,
+      "creationCost": 32.5
+    },
+    "summary": {
+      "recommendedArchitecture": "Single agent chatbot connected to Slack with two knowledge bases (ProductFAQs, SupportPolicies)",
+      "keyComponents": [
+        "gpt-4.1 agent",
+        "Slack integration",
+        "KnowledgeBaseSearch",
+        "ProductFAQs KB",
+        "SupportPolicies KB",
+        "RAI monitoring"
+      ],
+      "estimatedMonthly": 468.0,
+      "estimatedDaily": 15.08,
+      "estimatedTokensPerDay": 900000
+    }
+  },
+  "raw_response": "{\n  \"userInput\": \"Build a customer support chatbot with 2 knowledge bases, Slack integration, 500 daily queries\",\n  \"requirements\": {\n    \"numAgents\": 1,\n    \"numKBs\": 2,\n    \"tools\": [\"slack\"],\n    \"queriesPerDay\": 500,\n    \"complexity\": \"medium\",\n    \"summary\": \"A customer support chatbot with Slack integration, leveraging two knowledge bases, designed to handle approximately 500 daily queries. The setup involves a single agent managing support conversations and referencing knowledge bases.\"\n  },\n  \"architecture\": {\n    \"pattern\": \"single agent\",\n    \"agentCount\": 1,\n    \"agentsDetails\": [\n      {\n        \"name\": \"CustomerSupportAgent\",\n        \"type\": \"chatbot\",\n        \"purpose\": \"Handle customer support queries, retrieve relevant knowledge base information, and interact with users on Slack.\",\n        \"tools\": [\"Slack\", \"KnowledgeBaseSearch\"],\n        \"model\": \"gpt-4.1\"\n      }\n    ],\n    \"kbDetails\": [\n      {\n        \"name\": \"ProductFAQs\",\n        \"purpose\": \"Contains answers to frequently asked questions about products, features, and troubleshooting.\",\n        \"estimatedDocuments\": 300\n      },\n      {\n        \"name\": \"SupportPolicies\",\n        \"purpose\": \"Contains support workflows, escalation policies, and service guidelines.\",\n        \"estimatedDocuments\": 150\n      }\n    ],\n    \"rationale\": \"The setup leverages Slack integration and two knowledge bases with a single agent for simplicity and efficiency. Sessions and responsible AI management are enabled for safe, context-aware conversations.\"\n  },\n  \"costEstimate\": {\n    \"breakdown\": [\n      {\n        \"component\": \"Agent\",\n        \"quantity\": 1,\n        \"unitPrice\": 5.00,\n        \"subtotal\": 5.00\n      },\n      {\n        \"component\": \"Tool Integration (Slack)\",\n        \"quantity\": 1,\n        \"unitPrice\": 1.00,\n        \"subtotal\": 1.00\n      },\n      {\n        \"component\": \"Knowledge Base Setup\",\n        \"quantity\": 2,\n        \"unitPrice\": 2.00,\n        \"subtotal\": 4.00\n      },\n      {\n        \"component\": \"Knowledge Base Storage\",\n        \"quantity\": 45,\n        \"unitPrice\": 0.50,\n        \"subtotal\": 22.50\n      },\n      {\n        \"component\": \"Sessions\",\n        \"quantity\": 0.5,\n        \"unitPrice\": 0.10,\n        \"subtotal\": 0.05\n      },\n      {\n        \"component\": \"RAI Monitoring\",\n        \"quantity\": 1,\n        \"unitPrice\": 50.00,\n        \"subtotal\": 50.00\n      }\n    ],\n    \"tokenEstimate\": {\n      \"inputTokensPerDay\": 600000,\n      \"outputTokensPerDay\": 300000,\n      \"tokenCostPerDay\": 13.50\n    },\n    \"totalMonthlyEstimate\": 468.00,\n    \"totalDailyEstimate\": 15.08,\n    \"creationCost\": 32.50\n  },\n  \"summary\": {\n    \"recommendedArchitecture\": \"Single agent chatbot connected to Slack with two knowledge bases (ProductFAQs, SupportPolicies)\",\n    \"keyComponents\": [\"gpt-4.1 agent\", \"Slack integration\", \"KnowledgeBaseSearch\", \"ProductFAQs KB\", \"SupportPolicies KB\", \"RAI monitoring\"],\n    \"estimatedMonthly\": 468.00,\n    \"estimatedDaily\": 15.08,\n    \"estimatedTokensPerDay\": 900000\n  }\n}"
+}
